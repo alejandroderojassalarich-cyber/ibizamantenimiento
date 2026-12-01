@@ -285,7 +285,7 @@ footer a { color: #FFD700; text-decoration: none; }
 <header>
   <h1>Ibiza Mantenimiento</h1>
   <p>Servicios profesionales en toda Ibiza</p>
-  <a class="btn-wa" href="https://wa.me/TU_NUMERO?text=Hola%20quiero%20información">WhatsApp</a>
+  <a class="btn-wa" href="#contacto">Pedir presupuesto</a>
 </header>
 
 <!-- ① TARIFAS -->
@@ -309,7 +309,7 @@ footer a { color: #FFD700; text-decoration: none; }
           <div class="price-row"><span class="price-dot" style="background:#002EB4;"></span><span class="price-name">Confort</span><span class="price-val">~7.300 €</span></div>
           <div class="price-row"><span class="price-dot" style="background:#e02020;"></span><span class="price-name">Premium</span><span class="price-val premium">~9.400 €</span></div>
         </div>
-        <a class="btn-presupuesto" href="https://wa.me/TU_NUMERO?text=Hola%2C%20me%20interesa%20una%20reforma%20de%20ba%C3%B1o.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
+        <a class="btn-presupuesto" href="#contacto" data-msg="Me interesa una reforma de baño.">Pedir presupuesto</a>
       </div>
     </div>
 
@@ -326,7 +326,7 @@ footer a { color: #FFD700; text-decoration: none; }
           <div class="price-row"><span class="price-dot" style="background:#0057ff;"></span><span class="price-name">Confort</span><span class="price-val">~16.440 €</span></div>
           <div class="price-row"><span class="price-dot" style="background:#e02020;"></span><span class="price-name">Premium</span><span class="price-val premium">~26.900 €</span></div>
         </div>
-        <a class="btn-presupuesto" href="https://wa.me/TU_NUMERO?text=Hola%2C%20me%20interesa%20una%20reforma%20de%20cocina.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
+        <a class="btn-presupuesto" href="#contacto" data-msg="Me interesa una reforma de cocina.">Pedir presupuesto</a>
       </div>
     </div>
 
@@ -342,7 +342,7 @@ footer a { color: #FFD700; text-decoration: none; }
           <div class="price-row"><span class="price-dot" style="background:#002EB4;"></span><span class="price-name">Confort</span><span class="price-val">~44.780 €</span></div>
           <div class="price-row"><span class="price-dot" style="background:#e02020;"></span><span class="price-name">Premium</span><span class="price-val premium">~58.780 €</span></div>
         </div>
-        <a class="btn-presupuesto" href="https://wa.me/TU_NUMERO?text=Hola%2C%20me%20interesa%20una%20reforma%20integral%20de%20piso%20o%20villa.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
+        <a class="btn-presupuesto" href="#contacto" data-msg="Me interesa una reforma integral de piso o villa.">Pedir presupuesto</a>
       </div>
     </div>
 
@@ -447,10 +447,10 @@ footer a { color: #FFD700; text-decoration: none; }
 </div>
 
 <!-- ⑥ FORMULARIO -->
-<div style="padding:0 20px 72px;">
+<div id="contacto" style="padding:0 20px 72px;">
   <div class="form-section">
     <h2>¿No encuentras lo que necesitas?</h2>
-    <p>Consúltanos por WhatsApp. Trabajamos en toda Ibiza con la mejor calidad.</p>
+    <p>Escríbenos y te respondemos lo antes posible. Trabajamos en toda Ibiza con la mejor calidad.</p>
     <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">Solicitar presupuesto</h3>
     <form id="leadForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="TU_ACCESS_KEY_AQUI">
@@ -478,7 +478,7 @@ footer a { color: #FFD700; text-decoration: none; }
   © 2026 Ibiza Mantenimiento
 </footer>
 
-<a class="wa-float" href="https://wa.me/TU_NUMERO?text=Hola%20quiero%20información">💬</a>
+<a class="wa-float" href="#contacto" aria-label="Pedir presupuesto">✉️</a>
 
 <script>
 var sliderPos = 0, totalSlides = 8;
@@ -495,6 +495,12 @@ function actualizarSlider() {
 }
 setInterval(function(){ moverSlider(1); }, 4000);
 
+document.querySelectorAll('[data-msg]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    document.querySelector('#leadForm textarea[name="descripcion"]').value = a.getAttribute('data-msg');
+  });
+});
+
 document.getElementById('leadForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   var status = document.getElementById('formStatus');
@@ -509,7 +515,7 @@ document.getElementById('leadForm').addEventListener('submit', async function (e
     this.reset();
   } catch (err) {
     status.style.color = '#c0392b';
-    status.textContent = 'No se pudo enviar. Escríbenos por WhatsApp.';
+    status.textContent = 'No se pudo enviar. Escríbenos a alejandro.derojas.salarich@gmail.com.';
   }
 });
 </script>
