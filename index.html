@@ -285,7 +285,7 @@ footer a { color: #FFD700; text-decoration: none; }
 <header>
   <h1>Ibiza Mantenimiento</h1>
   <p>Servicios profesionales en toda Ibiza</p>
-  <a class="btn-wa" href="https://wa.me/34691774358?text=Hola%20quiero%20información">WhatsApp</a>
+  <a class="btn-wa" href="https://wa.me/TU_NUMERO?text=Hola%20quiero%20información">WhatsApp</a>
 </header>
 
 <!-- ① TARIFAS -->
@@ -309,7 +309,7 @@ footer a { color: #FFD700; text-decoration: none; }
           <div class="price-row"><span class="price-dot" style="background:#002EB4;"></span><span class="price-name">Confort</span><span class="price-val">~7.300 €</span></div>
           <div class="price-row"><span class="price-dot" style="background:#e02020;"></span><span class="price-name">Premium</span><span class="price-val premium">~9.400 €</span></div>
         </div>
-        <a class="btn-presupuesto" href="https://wa.me/34691774358?text=Hola%2C%20me%20interesa%20una%20reforma%20de%20ba%C3%B1o.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
+        <a class="btn-presupuesto" href="https://wa.me/TU_NUMERO?text=Hola%2C%20me%20interesa%20una%20reforma%20de%20ba%C3%B1o.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
       </div>
     </div>
 
@@ -326,7 +326,7 @@ footer a { color: #FFD700; text-decoration: none; }
           <div class="price-row"><span class="price-dot" style="background:#0057ff;"></span><span class="price-name">Confort</span><span class="price-val">~16.440 €</span></div>
           <div class="price-row"><span class="price-dot" style="background:#e02020;"></span><span class="price-name">Premium</span><span class="price-val premium">~26.900 €</span></div>
         </div>
-        <a class="btn-presupuesto" href="https://wa.me/34691774358?text=Hola%2C%20me%20interesa%20una%20reforma%20de%20cocina.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
+        <a class="btn-presupuesto" href="https://wa.me/TU_NUMERO?text=Hola%2C%20me%20interesa%20una%20reforma%20de%20cocina.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
       </div>
     </div>
 
@@ -342,7 +342,7 @@ footer a { color: #FFD700; text-decoration: none; }
           <div class="price-row"><span class="price-dot" style="background:#002EB4;"></span><span class="price-name">Confort</span><span class="price-val">~44.780 €</span></div>
           <div class="price-row"><span class="price-dot" style="background:#e02020;"></span><span class="price-name">Premium</span><span class="price-val premium">~58.780 €</span></div>
         </div>
-        <a class="btn-presupuesto" href="https://wa.me/34691774358?text=Hola%2C%20me%20interesa%20una%20reforma%20integral%20de%20piso%20o%20villa.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
+        <a class="btn-presupuesto" href="https://wa.me/TU_NUMERO?text=Hola%2C%20me%20interesa%20una%20reforma%20integral%20de%20piso%20o%20villa.%20%C2%BFPodéis%20darme%20un%20presupuesto%3F">Pedir presupuesto por WhatsApp</a>
       </div>
     </div>
 
@@ -452,13 +452,17 @@ footer a { color: #FFD700; text-decoration: none; }
     <h2>¿No encuentras lo que necesitas?</h2>
     <p>Consúltanos por WhatsApp. Trabajamos en toda Ibiza con la mejor calidad.</p>
     <h3 style="font-size:17px;font-weight:700;margin-bottom:4px;">Solicitar presupuesto</h3>
-    <form action="mailto:infoibizamantenimiento@gmail.com" method="post" enctype="text/plain">
+    <form id="leadForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="TU_ACCESS_KEY_AQUI">
+      <input type="hidden" name="subject" value="Nuevo lead - ibizamantenimiento.com">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <input type="text" name="nombre" placeholder="Nombre" required>
       <input type="text" name="telefono" placeholder="Teléfono" required>
       <input type="text" name="ciudad" placeholder="Ciudad" required>
       <input type="email" name="email" placeholder="Email" required>
       <textarea name="descripcion" placeholder="Descripción del servicio" required></textarea>
       <button class="btn-submit" type="submit">Enviar solicitud</button>
+      <p id="formStatus" style="margin-top:12px;font-weight:600;"></p>
     </form>
   </div>
 </div>
@@ -474,7 +478,7 @@ footer a { color: #FFD700; text-decoration: none; }
   © 2026 Ibiza Mantenimiento
 </footer>
 
-<a class="wa-float" href="https://wa.me/34691774358?text=Hola%20quiero%20información">💬</a>
+<a class="wa-float" href="https://wa.me/TU_NUMERO?text=Hola%20quiero%20información">💬</a>
 
 <script>
 var sliderPos = 0, totalSlides = 8;
@@ -490,6 +494,24 @@ function actualizarSlider() {
   }
 }
 setInterval(function(){ moverSlider(1); }, 4000);
+
+document.getElementById('leadForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var status = document.getElementById('formStatus');
+  status.style.color = '#002EB4';
+  status.textContent = 'Enviando...';
+  try {
+    var res = await fetch(this.action, { method: 'POST', body: new FormData(this) });
+    var data = await res.json();
+    if (!data.success) throw new Error();
+    status.style.color = '#0B7A3B';
+    status.textContent = '✓ Solicitud recibida. Te contactamos en breve.';
+    this.reset();
+  } catch (err) {
+    status.style.color = '#c0392b';
+    status.textContent = 'No se pudo enviar. Escríbenos por WhatsApp.';
+  }
+});
 </script>
 
 </body>
