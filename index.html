@@ -40,7 +40,7 @@ nav a:first-child { font-weight: 700; }
 
 /* ── HERO ── */
 header {
-  background: linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url('./casa.jpg') center/cover no-repeat;
+  background: #0a0f1e url('./img/portada.jpg') center/cover no-repeat;
   padding: 120px 20px;
   text-align: center;
   color: #fff;
@@ -267,6 +267,23 @@ footer a { color: #FFD700; text-decoration: none; }
   font-size: 24px; text-decoration: none;
   box-shadow: 0 4px 16px rgba(37,211,102,.4);
 }
+
+/* ── VÍDEO DE CABECERA ── */
+header{position:relative;overflow:hidden;isolation:isolate}
+header .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+header::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:-1}
+@media(prefers-reduced-motion:reduce){header .bg{display:none}}
+
+/* ── CARRUSEL TÁCTIL ── */
+.slider-track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slider-track::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start}
+.srv-card{transition:transform .3s,box-shadow .3s}
+.srv-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+@media(max-width:600px){
+  .slide-caption{padding-bottom:36px}
+  .slider-dots{left:0;right:0;bottom:14px;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -283,6 +300,7 @@ footer a { color: #FFD700; text-decoration: none; }
 
 <!-- HERO -->
 <header>
+  <video class="bg" autoplay muted loop playsinline poster="./img/portada.jpg" aria-hidden="true"><source src="./video/portada.mp4" type="video/mp4"></video>
   <h1>Ibiza Mantenimiento</h1>
   <p>Servicios profesionales en toda Ibiza</p>
   <a class="btn-wa" href="https://wa.me/34691774358?text=Hola%20quiero%20información">WhatsApp</a>
@@ -384,19 +402,19 @@ footer a { color: #FFD700; text-decoration: none; }
   </div>
   <div class="servicios-grid">
     <div class="srv-card">
-      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80">
+      <img src="./img/c-hoteles.jpg">
       <div class="srv-body"><h3>Empresas y Hoteles</h3><p>Climatización, electricidad, mantenimiento integral. Equipos industriales, instalaciones eléctricas, prevención de averías, planes de mantenimiento.</p></div>
     </div>
     <div class="srv-card">
-      <img src="./Casa Ibiza.png">
+      <img src="./img/c-villas.jpg">
       <div class="srv-body"><h3>Viviendas y Villas de lujo</h3><p>Mantenimiento del hogar, fontanería, electricidad, aire acondicionado, reparaciones generales, jardines y piscinas.</p></div>
     </div>
     <div class="srv-card">
-      <img src="./Pintura.png">
+      <img src="./img/c-pintura.jpg">
       <div class="srv-body"><h3>Pintura profesional</h3><p>Interior, exterior y acabados profesionales, preparación de superficies, pintura decorativa, protección de mobiliario.</p></div>
     </div>
     <div class="srv-card">
-      <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&q=80">
+      <img src="./img/c-gimnasios.jpg">
       <div class="srv-body"><h3>Gimnasios y Piscinas</h3><p>Cintas de correr, máquinas elípticas, equipos de fuerza, ajustes, revisiones preventivas, limpieza y control de piscinas.</p></div>
     </div>
   </div>
@@ -477,19 +495,23 @@ footer a { color: #FFD700; text-decoration: none; }
 <a class="wa-float" href="https://wa.me/34691774358?text=Hola%20quiero%20información" aria-label="WhatsApp">💬</a>
 
 <script>
-var sliderPos = 0, totalSlides = 8;
-function moverSlider(dir) {
-  sliderPos = (sliderPos + dir + totalSlides) % totalSlides;
-  actualizarSlider();
+var track = document.getElementById('slider-track'), caja = track.parentElement;
+var puntos = document.getElementById('slider-dots').children;
+var totalSlides = track.children.length, sliderPos = 0, pausa = false;
+var sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function irA(i) {
+  sliderPos = (i + totalSlides) % totalSlides;
+  track.scrollTo({ left: sliderPos * track.clientWidth, behavior: sinMovimiento ? 'auto' : 'smooth' });
 }
-function actualizarSlider() {
-  document.getElementById('slider-track').style.transform = 'translateX(-' + (sliderPos * 100) + '%)';
-  var dots = document.getElementById('slider-dots').children;
-  for (var i = 0; i < dots.length; i++) {
-    dots[i].className = i === sliderPos ? 'active' : '';
-  }
-}
-setInterval(function(){ moverSlider(1); }, 4000);
+function moverSlider(dir) { irA(sliderPos + dir); }
+track.addEventListener('scroll', function () {
+  sliderPos = Math.round(track.scrollLeft / track.clientWidth);
+  for (var i = 0; i < puntos.length; i++) puntos[i].className = i === sliderPos ? 'active' : '';
+}, { passive: true });
+Array.prototype.forEach.call(puntos, function (p, i) { p.addEventListener('click', function () { irA(i); }); });
+['pointerenter', 'touchstart'].forEach(function (e) { caja.addEventListener(e, function () { pausa = true; }, { passive: true }); });
+['pointerleave', 'touchend'].forEach(function (e) { caja.addEventListener(e, function () { pausa = false; }); });
+if (!sinMovimiento) setInterval(function () { if (!pausa) moverSlider(1); }, 5000);
 
 document.getElementById('leadForm').addEventListener('submit', function (e) {
   e.preventDefault();
